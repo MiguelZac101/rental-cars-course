@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils";
 import { Metadata } from "next/dist/lib/metadata/types/metadata-interface";
 import NextTopLoader from "nextjs-toploader";
 
+import { ClerkProvider, Show, SignUpButton, SignInButton, UserButton } from "@clerk/nextjs";
+
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-sans' })
 
 // Add metadata
@@ -24,13 +26,28 @@ export default function RootLayout({
 			lang="en"
 			suppressHydrationWarning
 			className={cn(outfit.className)}
-		>		
+		>
 			<body>
-				<ThemeProvider>
-					<NextTopLoader color="#3b82f6"/>
-					{children}
-				</ThemeProvider>
+				<ClerkProvider>
+					<ThemeProvider>
+						<header className="flex justify-end items-center p-4 gap-4 h-16">
+							<Show when="signed-out">
+								<SignInButton />
+								<SignUpButton>
+									<button className="bg-[#6c47ff] text-white rounded-full font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 cursor-pointer">
+										Sign Up
+									</button>
+								</SignUpButton>
+							</Show>
+							<Show when="signed-in">
+								<UserButton />
+							</Show>
+						</header>
+						<NextTopLoader color="#3b82f6" />
+						{children}
+					</ThemeProvider>
+				</ClerkProvider>
 			</body>
-		</html>
+		</html >
 	)
 }
