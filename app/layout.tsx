@@ -4,6 +4,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 import { Metadata } from "next/dist/lib/metadata/types/metadata-interface";
+import NextTopLoader from "nextjs-toploader";
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-sans' })
 
@@ -25,7 +26,10 @@ export default function RootLayout({
 			className={cn(outfit.className)}
 		>		
 			<body>
-				<ThemeProvider>{children}</ThemeProvider>
+				<ThemeProvider>
+					<NextTopLoader color="#3b82f6"/>
+					{children}
+				</ThemeProvider>
 			</body>
 		</html>
 	)
