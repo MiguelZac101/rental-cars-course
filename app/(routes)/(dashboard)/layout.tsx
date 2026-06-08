@@ -1,4 +1,5 @@
 import { Sidebar } from "./dashboard/components/Sidebar";
+import { NavbarDashboard } from "./dashboard/components/NavbarDashboard";
 
 export default function DashboardLayout({
     children,
@@ -11,7 +12,7 @@ export default function DashboardLayout({
                 <Sidebar />
             </div>
             <div className="w-full h-full xl:ml-80">
-                Navbardashboard...
+                <NavbarDashboard />
                 <div className="p-6 h-max">
                     {children}
                 </div>
