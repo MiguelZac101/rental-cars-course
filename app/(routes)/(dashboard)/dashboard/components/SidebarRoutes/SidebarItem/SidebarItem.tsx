@@ -2,7 +2,7 @@
 
 import { SidebarItemProps } from "./SidebarItem.types";
 import { cn } from "@/lib/utils";
-import { usePathname } from "next/dist/client/components/navigation";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 export default function SidebarItem(props : SidebarItemProps) {
