@@ -9,16 +9,21 @@ import { Button } from "@/components/ui/button"
 import {
     Field,
     FieldContent,    
-    FieldError,
-    FieldGroup,
+    FieldError,    
     FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { formSchema } from "./FormAddCar.form"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { UploadButton } from "@/utils/uploadthing"
+import Image from "next/image"
+import { useState } from "react"
 
 
 export function FormAddCar() {
+
+    const [photoUploaded,setPhotoUploaded] = useState(false)
+
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
@@ -41,7 +46,7 @@ export function FormAddCar() {
     return (
         <>
             <form id="form-add-car" onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-                <FieldGroup>
+                <div>
                     <Controller
                         name="name"
                         control={form.control}
@@ -213,9 +218,59 @@ export function FormAddCar() {
                             </Field>
                         )}
                     />
-                </FieldGroup>
+                    <Controller
+                        name="photo"
+                        control={form.control}
+                        render={({ field, fieldState }) => (
+                            <Field orientation="responsive" data-invalid={fieldState.invalid}>
+                                <FieldContent>
+                                    <FieldLabel>
+                                        Photo
+                                    </FieldLabel>                                    
+                                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                                </FieldContent>
+                                {
+                                    photoUploaded? (
+                                        <p className="text-sm">
+                                            Image uploaded
+                                        </p>
+                                    ):(
+                                        <UploadButton
+                                            className="rounded-lg bg-slate-600/20 text-slate-100 outline-dotted outline-3"
+                                            endpoint="photo"
+                                            onClientUploadComplete={(res) => {
+                                                // Do something with the response
+                                                console.log("callback ejecutado", res)
+
+                                                field.onChange(res?.[0].ufsUrl);
+                                                setPhotoUploaded(true)
+                                                console.log("Files: ", res);                                                
+                                            }}
+                                            onUploadError={(error: Error) => {
+                                                // Do something with the error.
+                                                alert(`ERROR! ${error.message}`);
+                                            }}
+                                        />
+
+                                    )
+                                }
+                                {field.value && (
+                                    <div className="relative w-full h-40 mt-2">
+                                        <Image
+                                            src={field.value}
+                                            alt="preview"
+                                            fill
+                                            className="object-cover rounded-md"
+                                        />
+                                    </div>
+                                )}
+                                                                
+                            </Field>
+                        )}
+                    />
+                </div>
             </form>
-            <Button type="submit" form="form-add-car">
+            <Button type="submit" form="form-add-car" className="mt-8">
                 Save
             </Button>
         </>

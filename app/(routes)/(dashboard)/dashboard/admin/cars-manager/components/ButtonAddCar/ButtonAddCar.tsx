@@ -30,9 +30,12 @@ import { FormAddCar } from "../FormAddCar/FormAddCar";
                     <DialogHeader>
                         <DialogTitle>Add Car</DialogTitle>
                         <DialogDescription>
-                            <FormAddCar />
+                            
                         </DialogDescription>
-                    </DialogHeader>                    
+                    </DialogHeader>   
+
+                    <FormAddCar />
+
                 </DialogContent>
             </Dialog>
         );
