@@ -1,0 +1,223 @@
+"use client"
+
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Controller, useForm } from "react-hook-form"
+import * as z from "zod"
+
+import { Button } from "@/components/ui/button"
+
+import {
+    Field,
+    FieldContent,    
+    FieldError,
+    FieldGroup,
+    FieldLabel,
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { formSchema } from "./FormAddCar.form"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+
+
+export function FormAddCar() {
+    const form = useForm<z.infer<typeof formSchema>>({
+        resolver: zodResolver(formSchema),
+        defaultValues: {
+            name: "",
+            cv: "",
+            transmission: "",
+            people: "",
+            photo: "",
+            engine: "",
+            type: "",
+            priceDay: "",
+            isPublished: false,
+        },
+    })
+
+    const onSubmit = async (values: z.infer<typeof formSchema>) => {
+        console.log(values);
+    }
+
+    return (
+        <>
+            <form id="form-add-car" onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                <FieldGroup>
+                    <Controller
+                        name="name"
+                        control={form.control}
+                        render={({ field, fieldState }) => (
+                            <Field data-invalid={fieldState.invalid}>
+                                <FieldLabel htmlFor="form-add-car-name">
+                                    Name
+                                </FieldLabel>
+                                <Input
+                                    {...field}
+                                    id="form-add-car-name"
+                                    aria-invalid={fieldState.invalid}
+                                    placeholder="Tesla Model S Plaid"
+                                />
+                                {fieldState.invalid && (
+                                    <FieldError errors={[fieldState.error]} />
+                                )}
+                            </Field>
+                        )}
+                    />
+                    <Controller
+                        name="cv"
+                        control={form.control}
+                        render={({ field, fieldState }) => (
+                            <Field data-invalid={fieldState.invalid}>
+                                <FieldLabel htmlFor="form-add-car-cv">
+                                    Power
+                                </FieldLabel>
+                                <Input
+                                    {...field}
+                                    id="form-add-car-cv"
+                                    aria-invalid={fieldState.invalid}
+                                    placeholder="150 CV"
+                                />
+                                {fieldState.invalid && (
+                                    <FieldError errors={[fieldState.error]} />
+                                )}
+                            </Field>
+                        )}
+                    />
+                    <Controller
+                        name="transmission"
+                        control={form.control}
+                        render={({ field, fieldState }) => (
+                            <Field orientation="responsive" data-invalid={fieldState.invalid}>
+                                <FieldContent>
+                                    <FieldLabel htmlFor="select-transmission">
+                                        transmission
+                                    </FieldLabel>                                    
+                                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                                </FieldContent>
+                                <Select
+                                    name={field.name}
+                                    value={field.value}
+                                    onValueChange={field.onChange}
+                                >
+                                    <SelectTrigger
+                                        id="select-transmission"
+                                        aria-invalid={fieldState.invalid}
+                                        className="min-w-[120px]"
+                                    >
+                                        <SelectValue placeholder="Select the type of car" />
+                                    </SelectTrigger>
+                                    <SelectContent position="item-aligned">
+                                        <SelectItem value="manual">Manual</SelectItem>
+                                        <SelectItem value="auto">Auto</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </Field>
+                        )}
+                    />
+                    <Controller
+                        name="people"
+                        control={form.control}
+                        render={({ field, fieldState }) => (
+                            <Field orientation="responsive" data-invalid={fieldState.invalid}>
+                                <FieldContent>
+                                    <FieldLabel htmlFor="select-people">
+                                        people
+                                    </FieldLabel>                                    
+                                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                                </FieldContent>
+                                <Select
+                                    name={field.name}
+                                    value={field.value}
+                                    onValueChange={field.onChange}
+                                >
+                                    <SelectTrigger
+                                        id="select-people"
+                                        aria-invalid={fieldState.invalid}
+                                        className="min-w-[120px]"
+                                    >
+                                        <SelectValue placeholder="Select the quantity of people" />
+                                    </SelectTrigger>
+                                    <SelectContent position="item-aligned">
+                                        <SelectItem value="2">2</SelectItem>
+                                        <SelectItem value="4">4</SelectItem>
+                                        <SelectItem value="5">5</SelectItem>
+                                        <SelectItem value="7">7</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </Field>
+                        )}
+                    />
+                    <Controller
+                        name="engine"
+                        control={form.control}
+                        render={({ field, fieldState }) => (
+                            <Field orientation="responsive" data-invalid={fieldState.invalid}>
+                                <FieldContent>
+                                    <FieldLabel htmlFor="select-engine">
+                                        engine
+                                    </FieldLabel>                                    
+                                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                                </FieldContent>
+                                <Select
+                                    name={field.name}
+                                    value={field.value}
+                                    onValueChange={field.onChange}
+                                >
+                                    <SelectTrigger
+                                        id="select-engine"
+                                        aria-invalid={fieldState.invalid}
+                                        className="min-w-[120px]"
+                                    >
+                                        <SelectValue placeholder="Select the engine of the car" />
+                                    </SelectTrigger>
+                                    <SelectContent position="item-aligned">
+                                        <SelectItem value="gasoil">gasolina</SelectItem>
+                                        <SelectItem value="diesel">Diesel</SelectItem>
+                                        <SelectItem value="electric">Eléctrico</SelectItem>
+                                        <SelectItem value="hybrid">Híbrido</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </Field>
+                        )}
+                    />
+                    <Controller
+                        name="type"
+                        control={form.control}
+                        render={({ field, fieldState }) => (
+                            <Field orientation="responsive" data-invalid={fieldState.invalid}>
+                                <FieldContent>
+                                    <FieldLabel htmlFor="select-type">
+                                        engine
+                                    </FieldLabel>                                    
+                                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                                </FieldContent>
+                                <Select
+                                    name={field.name}
+                                    value={field.value}
+                                    onValueChange={field.onChange}
+                                >
+                                    <SelectTrigger
+                                        id="select-type"
+                                        aria-invalid={fieldState.invalid}
+                                        className="min-w-[120px]"
+                                    >
+                                        <SelectValue placeholder="Select the type of the car" />
+                                    </SelectTrigger>
+                                    <SelectContent position="item-aligned">
+                                        <SelectItem value="sedan">sedán</SelectItem>
+                                        <SelectItem value="suv">suv</SelectItem>
+                                        <SelectItem value="coupe">coupe</SelectItem>
+                                        <SelectItem value="familiar">familiar</SelectItem>
+                                        <SelectItem value="luxe">De luxe</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </Field>
+                        )}
+                    />
+                </FieldGroup>
+            </form>
+            <Button type="submit" form="form-add-car">
+                Save
+            </Button>
+        </>
+    )
+}
