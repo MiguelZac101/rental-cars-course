@@ -43,6 +43,8 @@ export function FormAddCar() {
         console.log(values);
     }
 
+    const { isValid } = form.formState;
+
     return (
         <>
             <form id="form-add-car" onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -268,11 +270,33 @@ export function FormAddCar() {
                             </Field>
                         )}
                     />
+                    <Controller
+                        name="priceDay"
+                        control={form.control}
+                        render={({ field, fieldState }) => (
+                            <Field data-invalid={fieldState.invalid}>
+                                <FieldLabel htmlFor="form-priceDay">
+                                    priceDay
+                                </FieldLabel>
+                                <Input
+                                    {...field}
+                                    id="form-priceDay"
+                                    aria-invalid={fieldState.invalid}
+                                    placeholder="20$"
+                                    type="number"
+                                />
+                                {fieldState.invalid && (
+                                    <FieldError errors={[fieldState.error]} />
+                                )}
+                            </Field>
+                        )}
+                    />
                 </div>
+                <Button type="submit" form="form-add-car" className="w-full mt-5" disabled={!isValid}>
+                    Create car
+                </Button>
             </form>
-            <Button type="submit" form="form-add-car" className="mt-8">
-                Save
-            </Button>
+            
         </>
     )
 }
