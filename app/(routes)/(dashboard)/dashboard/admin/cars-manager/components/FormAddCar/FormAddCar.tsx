@@ -20,9 +20,14 @@ import Image from "next/image"
 import { useState } from "react"
 import { FormAddCarProps } from "./FormAddCar.types"
 
+import { toast } from "sonner"
+import axios from "axios";
+import { useRouter } from "next/navigation"
+
 export function FormAddCar(props:FormAddCarProps) {
     const { setOpen } = props
     const [photoUploaded,setPhotoUploaded] = useState(false)
+    const router = useRouter()
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -41,6 +46,13 @@ export function FormAddCar(props:FormAddCarProps) {
 
     const onSubmit = async (values: z.infer<typeof formSchema>) => {
         setOpen(false);//cierra modal
+        try {
+            await axios.post(`/api/car`,values);
+            
+            router.refresh()
+        } catch (error) {
+            
+        }
     }
 
     const { isValid } = form.formState;
