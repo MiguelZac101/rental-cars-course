@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import { CardCarProps } from "./CardCar.type";
+import ButtonEditCar from "./ButtonEditCar/ButtonEditCar";
 
 export default function CardCar(props:CardCarProps) {
     const { car } = props
@@ -68,7 +69,7 @@ export default function CardCar(props:CardCarProps) {
                         <Trash className="w-4 h-4 ml-2"/>
                     </Button>
                     <p>
-                        Button edit car...
+                        <ButtonEditCar carData={car} />
                     </p>
                 </div>
 
