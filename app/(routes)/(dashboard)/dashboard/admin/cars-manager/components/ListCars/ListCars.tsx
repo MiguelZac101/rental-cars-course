@@ -1,3 +1,4 @@
+import CardCar from './CardCar/CardCar';
 import { ListCarsProps } from './ListCars.type'
 
 export const ListCars = (props : ListCarsProps) => {
@@ -8,9 +9,7 @@ export const ListCars = (props : ListCarsProps) => {
         <div className='grid grid-cols-2 gap-6 my-4 lg:grid-cols-4'>
             {
             cars.map((car) => (
-                <p key={car.id}>
-                    {car.name}
-                </p>
+                <CardCar key={car.id} car={car}/>
             ))
             }
         </div>
