@@ -1,6 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { ButtonAddCar } from "./components/ButtonAddCar";
-
+import { ListCars } from "./components/ListCars";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 
@@ -20,8 +20,6 @@ export default async function CarsManagerPage() {
         }        
     })
 
-    console.log(cars)
-
     return (
         <div>
             <div className="flex justify-between">
@@ -30,7 +28,7 @@ export default async function CarsManagerPage() {
                 </h2>
                 <ButtonAddCar />
             </div>
-            
+            <ListCars cars={cars}/>
         </div>
     );
 }
