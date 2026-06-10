@@ -7,6 +7,7 @@ import { Metadata } from "next/dist/lib/metadata/types/metadata-interface";
 import NextTopLoader from "nextjs-toploader";
 
 import { ClerkProvider, Show, SignUpButton, SignInButton, UserButton } from "@clerk/nextjs";
+import { Toaster } from "@/components/ui/sonner";
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-sans' })
 
@@ -32,6 +33,7 @@ export default function RootLayout({
 					<ThemeProvider>						
 						<NextTopLoader color="#3b82f6" />
 						{children}
+						<Toaster />
 					</ThemeProvider>
 				</ClerkProvider>
 			</body>

@@ -19,7 +19,6 @@ import { UploadButton } from "@/utils/uploadthing"
 import Image from "next/image"
 import { useState } from "react"
 import { FormAddCarProps } from "./FormAddCar.types"
-
 import { toast } from "sonner"
 import axios from "axios";
 import { useRouter } from "next/navigation"
@@ -48,10 +47,10 @@ export function FormAddCar(props:FormAddCarProps) {
         setOpen(false);//cierra modal
         try {
             await axios.post(`/api/car`,values);
-            
+            toast.success("Car created.", { position: "bottom-right" })
             router.refresh()
         } catch (error) {
-            
+            toast.error("Something went wrong.", { position: "bottom-right" })
         }
     }
 
