@@ -18,10 +18,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { UploadButton } from "@/utils/uploadthing"
 import Image from "next/image"
 import { useState } from "react"
+import { FormAddCarProps } from "./FormAddCar.types"
 
-
-export function FormAddCar() {
-
+export function FormAddCar(props:FormAddCarProps) {
+    const { setOpen } = props
     const [photoUploaded,setPhotoUploaded] = useState(false)
 
     const form = useForm<z.infer<typeof formSchema>>({
@@ -40,7 +40,7 @@ export function FormAddCar() {
     })
 
     const onSubmit = async (values: z.infer<typeof formSchema>) => {
-        console.log(values);
+        setOpen(false);//cierra modal
     }
 
     const { isValid } = form.formState;

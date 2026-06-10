@@ -34,7 +34,7 @@ import { FormAddCar } from "../FormAddCar/FormAddCar";
                         </DialogDescription>
                     </DialogHeader>   
 
-                    <FormAddCar />
+                    <FormAddCar setOpen={setOpen} />
 
                 </DialogContent>
             </Dialog>
