@@ -23,7 +23,7 @@ model Car {
   priceDay    String   @db.Text
   engine     String   @db.Text
   type       String   @db.Text
-  isPublished Boolean?
+  isPublished Boolean @default(false)
 
   orders Order[]
 
