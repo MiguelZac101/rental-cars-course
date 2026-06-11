@@ -1,4 +1,4 @@
-import React from 'react'
+import { useState } from 'react'
 import { ModalAddReservationProps } from './ModalAddReservation.type'
 
 import {
@@ -14,11 +14,25 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Button } from '@/components/ui/button'
 import { Car } from '@prisma/client'
+import CalendarSelector from './CalendarSelector/CalendarSelector'
+import { addDays } from "date-fns"
+import { DateRange } from 'react-day-picker'
 
 export default function ModalAddReservation(props: ModalAddReservationProps) {
 
     const { car } = props
-    const onReserveCar = async (car:Car, dataSelected:any) => {};
+
+    const [dateSelected, setDateSelected] = useState<{
+        from: Date | undefined;
+        to: Date | undefined;
+    }>({
+        from: new Date(),
+        to: addDays(new Date(), 5)
+    });
+
+    const onReserveCar = async (car:Car, dataSelected: DateRange) => {
+        console.log("reserve car");
+    };
 
     return (
         <AlertDialog>
@@ -31,13 +45,12 @@ export default function ModalAddReservation(props: ModalAddReservationProps) {
                 <AlertDialogHeader>
                     <AlertDialogTitle>Selecciona las fechas en las que quieres alquilar el coche</AlertDialogTitle>
                     <AlertDialogDescription>
-                        This action cannot be undone. This will permanently delete your account
-                        from our servers.
+                        <CalendarSelector setDateSelected={setDateSelected} />
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => onReserveCar(car,"")}>
+                    <AlertDialogAction onClick={() => onReserveCar(car,dateSelected)}>
                         Reservar
                     </AlertDialogAction>
                 </AlertDialogFooter>
