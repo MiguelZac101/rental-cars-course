@@ -51,8 +51,8 @@ export function FormEditCar(props:FormEditCarProps) {
     const onSubmit = async (values: z.infer<typeof formSchema>) => {
         setOpen(false);//cierra modal
         try {
-            //await axios.post(`/api/car`,values);
-            toast.success("Car created.", { position: "bottom-right" })
+            await axios.patch(`/api/car/${car.id}/form`,values);
+            toast.success("Car edited.", { position: "bottom-right" })
             router.refresh()
         } catch (error) {
             toast.error("Something went wrong.", { position: "bottom-right" })

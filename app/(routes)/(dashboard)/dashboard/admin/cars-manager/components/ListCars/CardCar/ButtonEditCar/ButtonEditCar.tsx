@@ -34,9 +34,12 @@ export default function ButtonEditCar(props: ButtonEditCardProps) {
                 <DialogHeader>
                     <DialogTitle>Edit Car</DialogTitle>
                     <DialogDescription>
-                        <FormEditCar car={carData} setOpen={setOpenDialog}/>
+                        
                     </DialogDescription>
                 </DialogHeader>
+                
+                <FormEditCar car={carData} setOpen={setOpenDialog}/>
+
             </DialogContent>
         </Dialog>
     )
