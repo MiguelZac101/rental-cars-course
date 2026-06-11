@@ -15,6 +15,7 @@ import {
 
 import { Pencil } from "lucide-react";
 import { useState } from "react"
+import { FormEditCar } from '../FormEditCar/FormEditCar';
 
 export default function ButtonEditCar(props: ButtonEditCardProps) {
 
@@ -33,7 +34,7 @@ export default function ButtonEditCar(props: ButtonEditCardProps) {
                 <DialogHeader>
                     <DialogTitle>Edit Car</DialogTitle>
                     <DialogDescription>
-                        form
+                        <FormEditCar car={carData} setOpen={setOpenDialog}/>
                     </DialogDescription>
                 </DialogHeader>
             </DialogContent>
