@@ -8,9 +8,24 @@ import { useRouter } from "next/navigation";
 
 import { CardCarProps } from "./CardCar.type";
 import ButtonEditCar from "./ButtonEditCar/ButtonEditCar";
+import axios from "axios";
 
 export default function CardCar(props:CardCarProps) {
     const { car } = props
+    const router = useRouter()
+
+    const deleteCar = async () => {
+        
+        try {
+            await axios.delete(`/api/car/${car.id}`);
+            toast.success("Car Deleted.", { position: "bottom-right" })
+            router.refresh()
+        } catch (error) {
+            toast.error("Something went wrong.", { position: "bottom-right" })
+        }
+        
+
+    }
 
     return (
         <div className="relative p-1 bg-gray-900 rounded-lg shadow-md hover:shadow-lg">
@@ -64,7 +79,7 @@ export default function CardCar(props:CardCarProps) {
                 </div>
 
                 <div className="flex justify-between mt-3 gap-x-4">
-                    <Button variant="outline" onClick={() => console.log("delete")}>
+                    <Button variant="outline" onClick={ deleteCar }>
                         Delete
                         <Trash className="w-4 h-4 ml-2"/>
                     </Button>
