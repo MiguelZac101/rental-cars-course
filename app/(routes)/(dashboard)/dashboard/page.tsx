@@ -1,4 +1,26 @@
-export default function DashboardPage() {
+import { db } from "@/lib/db";
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
+import ListCars from "./components/ListCars/ListCars";
+
+
+export default async function DashboardPage() {
+
+    const { userId } = await auth()
+
+    if(!userId) {
+        return redirect("/")
+    }
+
+    const cars = await db.car.findMany({
+        where: {
+            isPublished: true,
+        },
+        orderBy: {
+            createdAt: "desc"
+        }
+    })
+
     return (
         <div>
             <div className="flex justify-between">
@@ -6,7 +28,7 @@ export default function DashboardPage() {
                     List of cars
                 </h2>
             </div>
-            <p>Listado de coches</p>
+            <ListCars cars={cars}/>
         </div>
     );
 }
