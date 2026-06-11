@@ -6,6 +6,7 @@ import { listCarsProps } from './ListCars.type'
 import { Car } from '@prisma/client'
 import Image from 'next/image'
 import { Fuel, Gem, Heart, User, Wrench } from 'lucide-react'
+import ModalAddReservation from '@/components/Shared/ModalAddReservation/ModalAddReservation'
 
 export default function ListCars(props:listCarsProps) {
 
@@ -63,13 +64,12 @@ export default function ListCars(props:listCarsProps) {
                                     {engine}
                                 </p>
 
-                                <div className='flex items-center justify-center gap-x-3'>
-                                    <p>Modal Add reservation</p>
+                                <div className='flex items-center justify-center gap-x-3'>                                    
+                                    <ModalAddReservation car={car} />
                                     <Heart
-                                        className='mt-2 cursor-pointer'
+                                        className='mt-2 cursor-pointer bg-amber-300'
                                         onClick={()=> console.log("HEART")}
                                     />
-
                                 </div>
 
                             </div>
