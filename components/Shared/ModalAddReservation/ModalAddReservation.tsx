@@ -45,7 +45,7 @@ export default function ModalAddReservation(props: ModalAddReservationProps) {
                 <AlertDialogHeader>
                     <AlertDialogTitle>Selecciona las fechas en las que quieres alquilar el coche</AlertDialogTitle>
                     <AlertDialogDescription>
-                        <CalendarSelector setDateSelected={setDateSelected} />
+                        <CalendarSelector setDateSelected={setDateSelected} priceDay={car.priceDay} />
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
