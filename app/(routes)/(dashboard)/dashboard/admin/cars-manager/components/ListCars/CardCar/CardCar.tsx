@@ -22,8 +22,25 @@ export default function CardCar(props:CardCarProps) {
             router.refresh()
         } catch (error) {
             toast.error("Something went wrong.", { position: "bottom-right" })
-        }
+        }        
+
+    }
+
+    const handlePublishCar = async (publish: boolean) => {
         
+        try {
+            await axios.patch(`/api/car/${car.id}`,{ isPublished : publish});
+
+            if(publish){
+                toast.success("Car Published.", { position: "bottom-right" })
+            }else{
+                toast.success("Car UnPublished.", { position: "bottom-right" })
+            }
+            
+            router.refresh()
+        } catch (error) {
+            toast.error("Something went wrong.", { position: "bottom-right" })
+        }        
 
     }
 
@@ -93,7 +110,7 @@ export default function CardCar(props:CardCarProps) {
                         <Button 
                             className="w-full mt-3"
                             variant="outline"
-                            onClick={() => console.log("Unpublish")}
+                            onClick={() => handlePublishCar(false)}
                             >
                             Unpublish
                             <Upload className="w-4 h-4 ml-2"/>
@@ -101,7 +118,7 @@ export default function CardCar(props:CardCarProps) {
                     ): (
                         <Button
                             className="w-full mt-3"
-                            onClick={()=> console.log("Publish")}
+                            onClick={()=> handlePublishCar(true)}
                         >
                             Publish
                             <Upload className="w-4 h-4 ml-2"/>
