@@ -17,6 +17,8 @@ import { Car } from '@prisma/client'
 import CalendarSelector from './CalendarSelector/CalendarSelector'
 import { addDays } from "date-fns"
 import { DateRange } from 'react-day-picker'
+import axios from 'axios'
+import { toast } from 'sonner'
 
 export default function ModalAddReservation(props: ModalAddReservationProps) {
 
@@ -30,8 +32,17 @@ export default function ModalAddReservation(props: ModalAddReservationProps) {
         to: addDays(new Date(), 5)
     });
 
-    const onReserveCar = async (car:Car, dataSelected: DateRange) => {
-        console.log("reserve car");
+    const onReserveCar = async (car:Car, dateSelected: DateRange) => {
+        const response = await axios.post("/api/checkout",{
+            carId: car.id,
+            priceDay: car.priceDay,
+            startDate: dateSelected.from,
+            endDate: dateSelected.to,
+            carName: car.name
+        })
+
+        window.location.href = response.data.url
+        toast("Car reserved");
     };
 
     return (
@@ -44,9 +55,9 @@ export default function ModalAddReservation(props: ModalAddReservationProps) {
             <AlertDialogContent>
                 <AlertDialogHeader>
                     <AlertDialogTitle>Selecciona las fechas en las que quieres alquilar el coche</AlertDialogTitle>
-                    <AlertDialogDescription>
+                    <div>
                         <CalendarSelector setDateSelected={setDateSelected} priceDay={car.priceDay} />
-                    </AlertDialogDescription>
+                    </div>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
