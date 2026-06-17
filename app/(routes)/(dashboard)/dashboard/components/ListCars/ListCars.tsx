@@ -1,16 +1,17 @@
 "use client"
 
-import React from 'react'
-
 import { listCarsProps } from './ListCars.type'
 import { Car } from '@prisma/client'
 import Image from 'next/image'
-import { Fuel, Gem, Heart, User, Wrench } from 'lucide-react'
+import { Fuel, Gauge, Gem, Heart, User, Wrench } from 'lucide-react'
 import ModalAddReservation from '@/components/Shared/ModalAddReservation/ModalAddReservation'
+import { useLovedCars } from '@/hooks/use-loved-cars'
 
 export default function ListCars(props:listCarsProps) {
 
     const { cars } = props
+    const { addLoveItem, lovedItems, removeLovedItem } = useLovedCars()
+    
 
     return (
         <div className='grid grid-cols-2 gap-6 lg:grid-cols-4'>
@@ -27,6 +28,8 @@ export default function ListCars(props:listCarsProps) {
                         transmission,
                         type
                     } = car;
+
+                    const likedCar = lovedItems.some((item) => item.id === car.id)
 
                     return (
                         <div
@@ -63,12 +66,21 @@ export default function ListCars(props:listCarsProps) {
                                     <Fuel className='h-4 w-4 mr-2' strokeWidth={1} />
                                     {engine}
                                 </p>
+                                <p className='flex items-center'>
+                                    <Gauge className='h-4 w-4 mr-2' strokeWidth={1} />
+                                    {cv}
+                                </p>
 
-                                <div className='flex items-center justify-center gap-x-3'>                                    
-                                    <ModalAddReservation car={car} />
+                                <div className='flex items-center justify-center gap-x-3'>     
+                                    <div className='flex-1'>                               
+                                        <ModalAddReservation car={car} />
+                                    </div>
                                     <Heart
-                                        className='mt-2 cursor-pointer bg-amber-300'
-                                        onClick={()=> console.log("HEART")}
+                                        className={`mt-2 cursor-pointer ${likedCar && "fill-blue-600"}`}
+                                        onClick={
+                                            likedCar
+                                            ? () => removeLovedItem(car.id)
+                                            : ()=> addLoveItem(car)}
                                     />
                                 </div>
 
