@@ -17,3 +17,16 @@ export const sidebarRoutesData = [
         href: "/loved-cars",
     },
 ]
+
+export const sidebarAdminRoutesData = [
+    {
+        icon: Car,  
+        label: "Manage your cars",
+        href: "/dashboard/admin/cars-manager",
+    },
+    {
+        icon: Calendar,  
+        label: "All Reserves",
+        href: "/dashboard/admin/reserves-admin",
+    },    
+]

@@ -3,7 +3,7 @@
 import { Separator } from "@/components/ui/separator";
 import { useAuth} from "@clerk/nextjs";
 
-import { sidebarRoutesData } from "./SidebarRoutes.data";
+import { sidebarRoutesData, sidebarAdminRoutesData } from "./SidebarRoutes.data";
 import SidebarItem from "./SidebarItem/SidebarItem";
 
 
@@ -18,6 +18,13 @@ export default function SidebarRoutes() {
                         GENERAL
                     </p>
                     {sidebarRoutesData.map((item) => (
+                        <SidebarItem key={item.label} item={item} />
+                    ))}
+                    <Separator className="my-6"/>
+                    <p className="mb-2">
+                        ADMIN
+                    </p>
+                    {sidebarAdminRoutesData.map((item) => (
                         <SidebarItem key={item.label} item={item} />
                     ))}
                 </div>
