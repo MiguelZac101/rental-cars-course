@@ -31,7 +31,7 @@ export const fadeIn = (position:string, delay?: number) : Variants => {
     }
 }
 
-export default function Reveal(props : RevealProps) {
+export function Reveal(props : RevealProps) {
     const { children, position , className,delay } = props;
 
     const ref = useRef(null)

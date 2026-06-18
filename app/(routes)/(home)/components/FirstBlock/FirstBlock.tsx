@@ -1,4 +1,4 @@
-import Reveal from '@/components/Shared/Reveal/Reveal'
+import { Reveal } from '@/components/Shared/Reveal/Reveal'
 import Image from 'next/image'
 import React from 'react'
 
