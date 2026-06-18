@@ -11,6 +11,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table"
+import { formatDate } from '@/lib/utils';
 
 export default function TableReserves(props: TableReservesProps) {
 
@@ -37,7 +38,7 @@ export default function TableReserves(props: TableReservesProps) {
                 {orders.map((order) => (
                     <TableRow key={order.id}>
                         <TableCell className="font-medium">
-                            {new Date(order.createdAt).toLocaleDateString()}
+                            { formatDate(order.createdAt) }                            
                         </TableCell>
                         <TableCell className='font-medium max-w-25 truncate'>
                             {order.userId}
