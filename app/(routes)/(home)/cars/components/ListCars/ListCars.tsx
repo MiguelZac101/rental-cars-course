@@ -5,6 +5,7 @@ import { useLovedCars } from "@/hooks/use-loved-cars"
 import CarCard from "@/components/Shared/CarCard/CarCard"
 import { Car } from "@prisma/client"
 import { Heart } from "lucide-react"
+import SkeletonCars from "@/components/Shared/SkeletonCars/SkeletonCars"
 
 export default function ListCars(props: ListCarsProps) {
 
@@ -12,7 +13,7 @@ export default function ListCars(props: ListCarsProps) {
     const { addLoveItem, lovedItems, removeLovedItem } = useLovedCars()
 
     if (!cars) {
-        return <p>Skeleton...</p>
+        return <SkeletonCars/>
     }    
 
     return (
