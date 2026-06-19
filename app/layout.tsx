@@ -30,7 +30,7 @@ export default function RootLayout({
 		>
 			<body>
 				<ClerkProvider>
-					<ThemeProvider>						
+					<ThemeProvider defaultTheme="light">						
 						<NextTopLoader color="#3b82f6" />
 						{children}
 						<Toaster />
