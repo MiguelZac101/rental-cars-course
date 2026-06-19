@@ -12,3 +12,12 @@ export const formatDate = (date: Date | string) => {
         year: "numeric"
     }).replace(/\//g, "-");
 }
+
+/**
+ * Verificar que es administrador
+ * @param userId ID user
+ * @returns boolean 
+ */
+export const isAdministrator = (userId:string | null | undefined) => {
+    return userId === process.env.NEXT_PUBLIC_ADMINISTRATOR;    
+}

@@ -2,13 +2,14 @@ import { db } from '@/lib/db'
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
 import TableReserves from './components/TableReserves/TableReserves'
+import { isAdministrator } from '@/lib/utils'
 
 export default async function pageReservesAdmin() {
 
     const { userId } = await auth()
     const user = await currentUser()
 
-    if(!userId || !user){
+    if(!userId || !user || !isAdministrator(userId)){
         return redirect("/")
     }
 
