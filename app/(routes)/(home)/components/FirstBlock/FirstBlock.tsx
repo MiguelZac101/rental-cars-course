@@ -4,8 +4,8 @@ import React from 'react'
 
 export default function FirstBlock() {
     return (
-        <div className='grid lg:grid-cols-2 lg:px-0 lg:py-24 items-center'>
-            <Reveal className='p-6 lg:pl-40' position='bottom'>
+        <div className='grid lg:grid-cols-2 lg:px-0 lg:py-24 items-center max-w-7xl mx-auto'>
+            <Reveal className='p-6 lg:pl-20' position='bottom'>
                 <h1 className='text-6xl md:text-7xl lg:text-8xl font-bold'>
                     Premium
                     <span className='block'>Rental Car</span>
@@ -17,10 +17,10 @@ export default function FirstBlock() {
             </Reveal>
             <Reveal className='flex justify-end' position='right'>
                 <Image
-                    src="/images/porche.webp"
+                    src="/images/car.png"
                     alt='Rent cras'
-                    width={800}
-                    height={800}
+                    width={700}
+                    height={420}
                     priority
                 />
             </Reveal>
