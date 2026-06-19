@@ -4,6 +4,7 @@ import FirstBlock from "./components/FirstBlock/FirstBlock"
 import SliderBrands from "./components/SliderBrands/SliderBrands"
 import Features from "./components/Features/Features"
 import OurFleet from "./components/OurFleet/OurFleet"
+import DriveToday from "./components/DriveToday/DriveToday"
 
 export default function Home() {
 	return (
@@ -13,6 +14,7 @@ export default function Home() {
 			<SliderBrands/>
 			<Features/>
 			<OurFleet/>
+			<DriveToday/>
 		</div>
 	)
 }
