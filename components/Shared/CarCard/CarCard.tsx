@@ -2,22 +2,28 @@
 "use client"
 
 import ModalAddReservation from "@/components/Shared/ModalAddReservation/ModalAddReservation"
+import { Button } from "@/components/ui/button"
+import { useAuth } from "@clerk/nextjs"
 import { Car } from "@prisma/client"
 import { Fuel, Gauge, Gem, User, Wrench } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 import { ReactNode } from "react"
 
 type CarCardProps = {
     car: Car
-    heartAction: ReactNode
+    heartAction?: ReactNode
 }
 
 export default function CarCard({ car, heartAction }: CarCardProps) {
+
+    const { userId } = useAuth()
+
     const {
         priceDay,
         photo,
         cv,
-        engine,        
+        engine,
         people,
         name,
         transmission,
@@ -60,12 +66,26 @@ export default function CarCard({ car, heartAction }: CarCardProps) {
                     <Gauge className='h-4 w-4 mr-2' strokeWidth={1} />
                     {cv}
                 </p>
-                <div className='flex items-center justify-center gap-x-3'>
-                    <div className='flex-1'>
-                        <ModalAddReservation car={car} />
-                    </div>
-                    {heartAction}
-                </div>
+
+                {
+                    userId ? (
+                        <div className='flex items-center justify-center gap-x-3'>
+                            <div className='flex-1'>
+                                <ModalAddReservation car={car} />
+                            </div>
+                            {heartAction}
+                        </div>
+                    ) : (
+                        <div className="w-full mt-4 text-center">
+                            <Link href="/sign-in">
+                                <Button variant="outline" className="w-full p-5">
+                                    Inicia sesión para reservar
+                                </Button>
+                            </Link>
+                        </div>
+                    )
+                }
+
             </div>
         </div>
     )
