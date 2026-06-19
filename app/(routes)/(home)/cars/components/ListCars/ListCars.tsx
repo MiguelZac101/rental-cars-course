@@ -27,7 +27,7 @@ export default function ListCars(props: ListCarsProps) {
                 {cars.map((car: Car) => {
                     const likedCar = lovedItems.some((item) => item.id === car.id)
                     return (
-                        <CarCard key={car.name} car={car} heartAction={
+                        <CarCard key={car.id} car={car} heartAction={
                             <Heart
                                 className={`mt-2 cursor-pointer ${likedCar && "fill-blue-600"}`}
                                 onClick={
