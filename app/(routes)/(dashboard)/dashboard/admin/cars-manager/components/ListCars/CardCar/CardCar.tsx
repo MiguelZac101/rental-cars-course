@@ -45,7 +45,7 @@ export default function CardCar(props:CardCarProps) {
     }
 
     return (
-        <div className="relative p-1 bg-gray-900 rounded-lg shadow-md hover:shadow-lg">
+        <div className="relative p-1 rounded-lg shadow-md hover:shadow-lg">
             <Image
                 src={car.photo}
                 alt={car.name}
