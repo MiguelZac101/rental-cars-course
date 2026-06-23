@@ -32,13 +32,14 @@ export default function CarCard({ car, heartAction }: CarCardProps) {
 
     return (
         <div className='p-1 rounded-lg shadow-md hover:shadow-lg'>
-            <Image
-                src={photo}
-                alt={name}
-                width={400}
-                height={600}
-                className='rounded-lg'
-            />
+            <div className="relative h-52 w-full">
+                <Image
+                    src={photo}
+                    alt={name}
+                    fill
+                    className="rounded-lg object-cover"
+                />
+            </div>
             <div className='p-3'>
                 <div className='felx felx-col mb-3 gap-x-4'>
                     <p className='text-xl min-h-16 lg:min-h-fit'>

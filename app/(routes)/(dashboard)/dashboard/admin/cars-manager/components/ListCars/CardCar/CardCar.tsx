@@ -10,57 +10,58 @@ import { CardCarProps } from "./CardCar.type";
 import ButtonEditCar from "./ButtonEditCar/ButtonEditCar";
 import axios from "axios";
 
-export default function CardCar(props:CardCarProps) {
+export default function CardCar(props: CardCarProps) {
     const { car } = props
     const router = useRouter()
 
     const deleteCar = async () => {
-        
+
         try {
             await axios.delete(`/api/car/${car.id}`);
             toast.success("Car Deleted.", { position: "bottom-right" })
             router.refresh()
         } catch (error) {
             toast.error("Something went wrong.", { position: "bottom-right" })
-        }        
+        }
 
     }
 
     const handlePublishCar = async (publish: boolean) => {
-        
-        try {
-            await axios.patch(`/api/car/${car.id}`,{ isPublished : publish});
 
-            if(publish){
+        try {
+            await axios.patch(`/api/car/${car.id}`, { isPublished: publish });
+
+            if (publish) {
                 toast.success("Car Published.", { position: "bottom-right" })
-            }else{
+            } else {
                 toast.success("Car UnPublished.", { position: "bottom-right" })
             }
-            
+
             router.refresh()
         } catch (error) {
             toast.error("Something went wrong.", { position: "bottom-right" })
-        }        
+        }
 
     }
 
     return (
         <div className="relative p-1 rounded-lg shadow-md hover:shadow-lg">
-            <Image
-                src={car.photo}
-                alt={car.name}
-                width={400}
-                height={600}
-                className="rounded-lg"
-            />
-            {car.isPublished? (
-                <p className="absolute top-0 right-0 w-full p-1 text-center text-white bg-green-700">
+            <div className="relative h-52 w-full">
+                <Image
+                    src={car.photo}
+                    alt={car.name}
+                    fill
+                    className="rounded-lg object-cover"
+                />
+            </div>
+            {car.isPublished ? (
+                <p className="absolute top-0 right-0 w-full p-1 text-center text-white bg-green-700 rounded-t-lg">
                     Published
-                </p>    
-            ):(
-                <p className="absolute top-0 left-0 right-0 w-full p-1 text-center text-white bg-red-300">
+                </p>
+            ) : (
+                <p className="absolute top-0 left-0 right-0 w-full p-1 text-center text-white bg-red-300 rounded-t-lg">
                     Not Published
-                </p>    
+                </p>
             )}
             <div className="relative p-3">
                 <div className="flex flex-col mb-3 gap-x-4">
@@ -96,9 +97,9 @@ export default function CardCar(props:CardCarProps) {
                 </div>
 
                 <div className="flex justify-between mt-3 gap-x-4">
-                    <Button variant="outline" onClick={ deleteCar }>
+                    <Button variant="outline" onClick={deleteCar}>
                         Delete
-                        <Trash className="w-4 h-4 ml-2"/>
+                        <Trash className="w-4 h-4 ml-2" />
                     </Button>
                     <p>
                         <ButtonEditCar carData={car} />
@@ -107,21 +108,21 @@ export default function CardCar(props:CardCarProps) {
 
                 {
                     car.isPublished ? (
-                        <Button 
+                        <Button
                             className="w-full mt-3"
                             variant="outline"
                             onClick={() => handlePublishCar(false)}
-                            >
+                        >
                             Unpublish
-                            <Upload className="w-4 h-4 ml-2"/>
+                            <Upload className="w-4 h-4 ml-2" />
                         </Button>
-                    ): (
+                    ) : (
                         <Button
                             className="w-full mt-3"
-                            onClick={()=> handlePublishCar(true)}
+                            onClick={() => handlePublishCar(true)}
                         >
                             Publish
-                            <Upload className="w-4 h-4 ml-2"/>
+                            <Upload className="w-4 h-4 ml-2" />
                         </Button>
                     )
                 }
