@@ -11,15 +11,7 @@ const corsHeaders = {
     "Access-Control-Allow-Headers": "Content-Type, Authorization"
 }
 
-export async function POST(req: Request, { params }: {
-    params: {
-        carId: string,
-        priceDay: string,
-        startDate: Date,
-        endDate: Date,
-        carName: string
-    }
-}) {
+export async function POST(req: Request) {
     const { userId } = await auth()
     const { carId, priceDay, startDate, endDate, carName } = await req.json()
 
