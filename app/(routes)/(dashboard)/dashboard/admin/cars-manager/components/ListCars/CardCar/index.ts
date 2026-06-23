@@ -1,1 +1,1 @@
-import * from "./CardCar"
+export * from "./CardCar"

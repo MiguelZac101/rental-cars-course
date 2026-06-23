@@ -1,1 +1,1 @@
-expor * from "./FormEditCar.tsx"
+export * from "./FormEditCar"
